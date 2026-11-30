@@ -45,9 +45,14 @@ binding until implemented.
 
 ## HolyC boundary
 
-Nim emits canonical IR and execution plans. The HolyC VM consumes a specified
-serialized IR/command protocol in a later integration phase. This repository
-does not pretend that a working HolyC bridge exists.
+The HolyC bridge exists in `vm-abi/`. `vm-abi/holyc/BridgeClient.HC` is a
+Ring-0 HolyC client that talks to a mailbox at `0x00090000` (`BridgeCall`
+with cmd/args/result/status; the demo issues ADD and XOR calls).
+`vm-abi/qemu/holyc_qemu_bridge.{c,h}` is the C/QEMU side: port I/O,
+control registers, trap hooks, and `holyc_bridge_activate`.
+Nim emits canonical IR and execution plans; the Nim-side boundary to the
+substrate is the C11 bridge in `src/algorithm/c11_bridge.nim`. The Nim
+layer carries no HolyC binding of its own.
 
 ## Scope and limitations
 
